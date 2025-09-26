@@ -16,6 +16,7 @@ func _tool_use() -> void:
 	v = sqrt(SPD*SPD + v*v)
 	await get_tree().physics_frame
 	character.linear_velocity = v * Vector2.LEFT.rotated(rot)
+	if !character.is_on_floor and rot>=0: character._aligning_enable = false
 	print(direction)
 	print(v)
 	pass
