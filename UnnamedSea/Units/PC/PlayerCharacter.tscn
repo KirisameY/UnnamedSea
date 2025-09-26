@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3 uid="uid://bmlywv4wfylsy"]
+
+[ext_resource type="Script" uid="uid://r3ssrjhm2otm" path="res://Units/PC/player_character.gd" id="1_5m4hn"]
+[ext_resource type="Texture2D" uid="uid://bucmlewc2xxso" path="res://icon.svg" id="1_btqck"]
+[ext_resource type="PackedScene" uid="uid://bqdtsrhsac21n" path="res://Units/PC/Tools/Gun.tscn" id="3_7io6s"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pbu44"]
+size = Vector2(100, 200)
+
+[node name="PlayerCharacter" type="RigidBody2D"]
+script = ExtResource("1_5m4hn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -100)
+shape = SubResource("RectangleShape2D_pbu44")
+
+[node name="Model" type="Node2D" parent="."]
+
+[node name="Icon" type="Sprite2D" parent="Model"]
+self_modulate = Color(1, 1, 0, 1)
+position = Vector2(0, -101)
+scale = Vector2(0.78, 1.5600001)
+texture = ExtResource("1_btqck")
+
+[node name="ToolHand" type="Marker2D" parent="Model"]
+position = Vector2(25, -100)
+
+[node name="Gun" parent="Model/ToolHand" instance=ExtResource("3_7io6s")]
